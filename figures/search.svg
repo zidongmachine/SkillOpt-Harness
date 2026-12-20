@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 485" role="img">
+<title>Which edits passed the validation gate?</title><desc>Three editing strategies · 480 validation scenarios per checkpoint · 150 candidate slots per strategy</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1160.00" height="485.00" fill="#FFFFFF" rx="0"/>
+<rect x="0.00" y="0.00" width="7.00" height="485.00" fill="#097665" rx="0"/>
+<text x="40.00" y="43.00" font-size="25" fill="#172A40" text-anchor="start" font-weight="650">Which edits passed the validation gate?</text>
+<text x="40.00" y="73.00" font-size="16" fill="#526478" text-anchor="start" font-weight="400">Three editing strategies · 480 validation scenarios per checkpoint · 150 candidate slots per strategy</text>
+<text x="42.00" y="121.00" font-size="17" fill="#172A40" text-anchor="start" font-weight="650">Correct actions</text>
+<text x="752.00" y="121.00" font-size="17" fill="#172A40" text-anchor="start" font-weight="650">Totals after 10 rounds</text>
+<line x1="80.00" y1="402.00" x2="670.00" y2="402.00" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.00" y="407.00" font-size="14" fill="#526478" text-anchor="end" font-weight="400">100</text>
+<line x1="80.00" y1="367.71" x2="670.00" y2="367.71" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.00" y="372.71" font-size="14" fill="#526478" text-anchor="end" font-weight="400">110</text>
+<line x1="80.00" y1="333.43" x2="670.00" y2="333.43" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.00" y="338.43" font-size="14" fill="#526478" text-anchor="end" font-weight="400">120</text>
+<line x1="80.00" y1="299.14" x2="670.00" y2="299.14" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.00" y="304.14" font-size="14" fill="#526478" text-anchor="end" font-weight="400">130</text>
+<line x1="80.00" y1="264.86" x2="670.00" y2="264.86" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.00" y="269.86" font-size="14" fill="#526478" text-anchor="end" font-weight="400">140</text>
+<line x1="80.00" y1="230.57" x2="670.00" y2="230.57" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.00" y="235.57" font-size="14" fill="#526478" text-anchor="end" font-weight="400">150</text>
+<line x1="80.00" y1="196.29" x2="670.00" y2="196.29" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.00" y="201.29" font-size="14" fill="#526478" text-anchor="end" font-weight="400">160</text>
+<line x1="80.00" y1="162.00" x2="670.00" y2="162.00" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.00" y="167.00" font-size="14" fill="#526478" text-anchor="end" font-weight="400">170</text>
+<text x="80.00" y="427.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">0</text>
+<text x="139.00" y="427.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">1</text>
+<text x="198.00" y="427.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">2</text>
+<text x="257.00" y="427.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">3</text>
+<text x="316.00" y="427.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">4</text>
+<text x="375.00" y="427.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">5</text>
+<text x="434.00" y="427.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">6</text>
+<text x="493.00" y="427.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">7</text>
+<text x="552.00" y="427.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">8</text>
+<text x="611.00" y="427.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">9</text>
+<text x="670.00" y="427.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">10</text>
+<text x="375.00" y="458.00" font-size="14" fill="#526478" text-anchor="middle" font-weight="400">Round</text>
+<line x1="712.00" y1="105.00" x2="712.00" y2="446.00" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="750.00" y="163.00" font-size="14" fill="#526478" text-anchor="start" font-weight="400">Strategy</text>
+<text x="994.00" y="163.00" font-size="14" fill="#526478" text-anchor="end" font-weight="400">Correct</text>
+<text x="1118.00" y="163.00" font-size="14" fill="#526478" text-anchor="end" font-weight="400">Promoted</text>
+<line x1="80.00" y1="347.14" x2="139.00" y2="316.29" stroke="#2355AA" stroke-width="3" stroke-dasharray="none"/>
+<line x1="139.00" y1="316.29" x2="198.00" y2="299.14" stroke="#2355AA" stroke-width="3" stroke-dasharray="none"/>
+<line x1="198.00" y1="299.14" x2="257.00" y2="292.29" stroke="#2355AA" stroke-width="3" stroke-dasharray="none"/>
+<line x1="257.00" y1="292.29" x2="316.00" y2="288.86" stroke="#2355AA" stroke-width="3" stroke-dasharray="none"/>
+<line x1="316.00" y1="288.86" x2="375.00" y2="275.14" stroke="#2355AA" stroke-width="3" stroke-dasharray="none"/>
+<line x1="375.00" y1="275.14" x2="434.00" y2="271.71" stroke="#2355AA" stroke-width="3" stroke-dasharray="none"/>
+<line x1="434.00" y1="271.71" x2="493.00" y2="244.29" stroke="#2355AA" stroke-width="3" stroke-dasharray="none"/>
+<line x1="493.00" y1="244.29" x2="552.00" y2="240.86" stroke="#2355AA" stroke-width="3" stroke-dasharray="none"/>
+<line x1="552.00" y1="240.86" x2="611.00" y2="230.57" stroke="#2355AA" stroke-width="3" stroke-dasharray="none"/>
+<line x1="611.00" y1="230.57" x2="670.00" y2="223.71" stroke="#2355AA" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="80.00" cy="347.14" r="4" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="139.00" cy="316.29" r="4" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="198.00" cy="299.14" r="4" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="257.00" cy="292.29" r="4" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="316.00" cy="288.86" r="4" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="375.00" cy="275.14" r="4" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="434.00" cy="271.71" r="4" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="493.00" cy="244.29" r="4" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="552.00" cy="240.86" r="4" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="611.00" cy="230.57" r="4" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="670.00" cy="223.71" r="4" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<line x1="750.00" y1="220.00" x2="1118.00" y2="220.00" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="758.00" cy="198.00" r="5" fill="#2355AA" stroke="#FFF" stroke-width="1.8"/>
+<text x="776.00" y="202.00" font-size="15" fill="#2355AA" text-anchor="start" font-weight="650">Reflection</text>
+<text x="994.00" y="202.00" font-size="17" fill="#172A40" text-anchor="end" font-weight="650">152</text>
+<text x="1118.00" y="202.00" font-size="17" fill="#172A40" text-anchor="end" font-weight="650">14</text>
+<line x1="80.00" y1="347.14" x2="139.00" y2="316.29" stroke="#BA5425" stroke-width="3" stroke-dasharray="9 4"/>
+<line x1="139.00" y1="316.29" x2="198.00" y2="282.00" stroke="#BA5425" stroke-width="3" stroke-dasharray="9 4"/>
+<line x1="198.00" y1="282.00" x2="257.00" y2="275.14" stroke="#BA5425" stroke-width="3" stroke-dasharray="9 4"/>
+<line x1="257.00" y1="275.14" x2="316.00" y2="275.14" stroke="#BA5425" stroke-width="3" stroke-dasharray="9 4"/>
+<line x1="316.00" y1="275.14" x2="375.00" y2="264.86" stroke="#BA5425" stroke-width="3" stroke-dasharray="9 4"/>
+<line x1="375.00" y1="264.86" x2="434.00" y2="240.86" stroke="#BA5425" stroke-width="3" stroke-dasharray="9 4"/>
+<line x1="434.00" y1="240.86" x2="493.00" y2="237.43" stroke="#BA5425" stroke-width="3" stroke-dasharray="9 4"/>
+<line x1="493.00" y1="237.43" x2="552.00" y2="230.57" stroke="#BA5425" stroke-width="3" stroke-dasharray="9 4"/>
+<line x1="552.00" y1="230.57" x2="611.00" y2="230.57" stroke="#BA5425" stroke-width="3" stroke-dasharray="9 4"/>
+<line x1="611.00" y1="230.57" x2="670.00" y2="230.57" stroke="#BA5425" stroke-width="3" stroke-dasharray="9 4"/>
+<circle cx="80.00" cy="347.14" r="4" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="139.00" cy="316.29" r="4" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="198.00" cy="282.00" r="4" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="257.00" cy="275.14" r="4" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="316.00" cy="275.14" r="4" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="375.00" cy="264.86" r="4" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="434.00" cy="240.86" r="4" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="493.00" cy="237.43" r="4" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="552.00" cy="230.57" r="4" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="611.00" cy="230.57" r="4" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="670.00" cy="230.57" r="4" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<line x1="750.00" y1="276.00" x2="1118.00" y2="276.00" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="758.00" cy="254.00" r="5" fill="#BA5425" stroke="#FFF" stroke-width="1.8"/>
+<text x="776.00" y="258.00" font-size="15" fill="#BA5425" text-anchor="start" font-weight="650">Rejection buffer</text>
+<text x="994.00" y="258.00" font-size="17" fill="#172A40" text-anchor="end" font-weight="650">150</text>
+<text x="1118.00" y="258.00" font-size="17" fill="#172A40" text-anchor="end" font-weight="650">14</text>
+<line x1="80.00" y1="347.14" x2="139.00" y2="316.29" stroke="#097665" stroke-width="3" stroke-dasharray="3 4"/>
+<line x1="139.00" y1="316.29" x2="198.00" y2="285.43" stroke="#097665" stroke-width="3" stroke-dasharray="3 4"/>
+<line x1="198.00" y1="285.43" x2="257.00" y2="282.00" stroke="#097665" stroke-width="3" stroke-dasharray="3 4"/>
+<line x1="257.00" y1="282.00" x2="316.00" y2="278.57" stroke="#097665" stroke-width="3" stroke-dasharray="3 4"/>
+<line x1="316.00" y1="278.57" x2="375.00" y2="268.29" stroke="#097665" stroke-width="3" stroke-dasharray="3 4"/>
+<line x1="375.00" y1="268.29" x2="434.00" y2="268.29" stroke="#097665" stroke-width="3" stroke-dasharray="3 4"/>
+<line x1="434.00" y1="268.29" x2="493.00" y2="258.00" stroke="#097665" stroke-width="3" stroke-dasharray="3 4"/>
+<line x1="493.00" y1="258.00" x2="552.00" y2="247.71" stroke="#097665" stroke-width="3" stroke-dasharray="3 4"/>
+<line x1="552.00" y1="247.71" x2="611.00" y2="247.71" stroke="#097665" stroke-width="3" stroke-dasharray="3 4"/>
+<line x1="611.00" y1="247.71" x2="670.00" y2="237.43" stroke="#097665" stroke-width="3" stroke-dasharray="3 4"/>
+<circle cx="80.00" cy="347.14" r="4" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="139.00" cy="316.29" r="4" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="198.00" cy="285.43" r="4" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="257.00" cy="282.00" r="4" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="316.00" cy="278.57" r="4" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="375.00" cy="268.29" r="4" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="434.00" cy="268.29" r="4" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="493.00" cy="258.00" r="4" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="552.00" cy="247.71" r="4" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="611.00" cy="247.71" r="4" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<circle cx="670.00" cy="237.43" r="4" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<line x1="750.00" y1="332.00" x2="1118.00" y2="332.00" stroke="#D8E3EA" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="758.00" cy="310.00" r="5" fill="#097665" stroke="#FFF" stroke-width="1.8"/>
+<text x="776.00" y="314.00" font-size="15" fill="#097665" text-anchor="start" font-weight="650">Buffer + meta</text>
+<text x="994.00" y="314.00" font-size="17" fill="#172A40" text-anchor="end" font-weight="650">148</text>
+<text x="1118.00" y="314.00" font-size="17" fill="#172A40" text-anchor="end" font-weight="650">13</text>
+<rect x="747.00" y="354.00" width="374.00" height="82.00" fill="#F6F9FC" rx="8"/>
+<text x="763.00" y="385.00" font-size="15" fill="#172A40" text-anchor="start" font-weight="650">420 distinct candidate manuals scored</text>
+<text x="763.00" y="411.00" font-size="14" fill="#526478" text-anchor="start" font-weight="400">Round 0 uses the initial hand-written rules.</text>
+</svg>

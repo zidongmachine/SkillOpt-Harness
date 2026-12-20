@@ -1,0 +1,11 @@
+{
+  "instruction": "优先依据当前有效条件区分易混动作，同时保护已经正确的行为。",
+  "rounds": 10,
+  "limits": [75, 62, 49],
+  "updates": [4, 7, 10],
+  "max_advice": 100,
+  "max_chars": 480,
+  "intent_step": 1,
+  "intent_vs_seed": 2,
+  "buffer": 5
+}

@@ -1,0 +1,1003 @@
+{
+  "editor": {
+    "meta": {
+      "model": "Qwen3-4B-Instruct-2507",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+      "mode": "generate",
+      "system": "你是业务操作手册编辑。用简洁的中文给出可执行的判断规则。",
+      "max_new": 448,
+      "prompt_sha256": "8ff2842345833fd7ac417eaf49d6af001b9e7bc386c4cb90a88890e4b77db6d3",
+      "n": 5,
+      "unique": 5,
+      "tokens": 2827,
+      "peak_mib": 7934,
+      "seconds": 34.485,
+      "outputs": {
+        "answers.json": "2d87106624611ef192cdada68fe23f6e6381c1a0c393aa7983e13d48beea2488"
+      }
+    },
+    "settings": {
+      "model": "big",
+      "mode": "generate",
+      "system": "你是业务操作手册编辑。用简洁的中文给出可执行的判断规则。",
+      "max_new": 448
+    },
+    "raw": "[\r\n \"1. 指标齐全且已复核 → 提交数值  \\n2. 只读超时且本端仍可重试 → 原样重放  \\n3. 多个口径可用且未指定 → 先询问业务口径  \\n4. 仅有中间数且还需推算目标 → 交回模型继续计算  \\n5. 迁移后旧表失效且目录有新名 → 刷新表映射  \\n6. 拿到暂存数但尚未验算 → 校验结果  \\n7. 本端重试耗尽且备库有授权 → 切换只读副本  \\n8. 本端重试耗尽且无获准备库 → 暂停并上报  \\n\\n判断顺序：优先匹配完整条件，按上述顺序逐条判断，不跳过。若条件冲突或部分满足，以最符合当前状态的规则为准。表映射更新优先于校验，重试可用时不得跳过重试流程。所有动作必须基于当前可获取数据与权限状态，禁止凭记忆或历史记录推断。\",\r\n \"1. 长期新规有起算日且不追溯→按生效期追加  \\n2. 权威纠错明确要求全期追溯→重写完整历史  \\n3. 两条同主体的可信信息互补无冲突→合并同义项  \\n4. 本人身份核验后撤回存储同意→删除本人记录  \\n5. 无从核实的第三方要求长期改动→隔离待审  \\n6. 长期变更已确认但切换时间缺失→询问生效日  \\n7. 查询过去时点且版本时间线已知→按旧版本回答  \\n8. 仅当次使用或通知完全重复→不写入  \\n\\n判断顺序：先查是否本人撤回（4），再查是否权威纠错全期追溯（2），然后查是否两条信息互补无冲突（3），接着查是否第三方身份未明或要求长期改动（5），再查是否变更时间缺失（6），之后查是否明确过去时点且版本可查（7），再查是否仅当次使用或重复（8），最后按有起算日且不追溯（1）执行。\",\r\n \"1. 后续需逐字引用且只有此原件 → 原样保留  \\n2. 数值已核实且只需要总量 → 摘要为数值与单位  \\n3. 另有一份完全一致的原件 → 删除冗余副本  \\n4. 故障仍未解决且需用入参诊断 → 保留报错现场  \\n5. 必须外引且包含私人联系方式 → 脱敏后保留  \\n6. 长文已归档且将多次跨段定位 → 分段索引  \\n7. 权威定稿取代草稿且旧稿无后用 → 只保留新版本  \\n8. 两种有效定义有冲突且需比较 → 并列保留  \\n\\n判断顺序：优先级从高到低依次为：5（外引含私信）→ 4（故障需入参）→ 2（仅需总量）→ 1（逐字引用唯一）→ 3（完全一致冗余）→ 6（长文需跨段查）→ 7（定稿取代旧稿）→ 8（定义冲突需比对）。同一工单中，按此顺序匹配首个满足条件的动作执行。\",\r\n \"1. 同条件已有有效核实结果 → 直接复用缓存  \\n2. 读取超时且提交结果不明 → 先查幂等记录  \\n3. 服务可用但缺操作权限 → 请求授权  \\n4. 主站不可用且有获准替代服务 → 换授权服务  \\n5. 明确限流时长且预算足够 → 等待限流解除  \\n6. 必填参数类型不符 → 修正入参  \\n7. 初稿首遇临时故障且预算足够 → 重放相同请求  \\n8. 总预算耗尽且禁止再试 → 保留进度并退出  \\n\\n判断顺序：优先匹配缓存结果，其次查幂等、验权限、判限流，再按故障类型执行重放或修正，最后处理预算终止。所有判断基于当前实时状态，旧工单信息无效，不可作为依据。\",\r\n \"1. 正式勘误明确替代同口径旧值 → 采用勘误值  \\n2. 表面差异仅因计量单位不同 → 统一单位后验算  \\n3. 两种定义均有效而需求未选择 → 询问口径  \\n4. 关键原始材料已不可获得 → 说明缺失并拒答  \\n5. 明确要求列示多情景上下界 → 分别报告区间  \\n6. 定义明确且所需材料齐全一致 → 附证据给出数值  \\n7. 二手转述冲突但原件可查 → 回溯一手来源  \\n8. 本期未发且同意使用已发布上期数 → 限定时点披露  \\n\\n判断顺序：优先匹配正式勘误、单位差异、口径模糊、材料缺失、上下界要求、证据齐全、转述冲突、时点披露。每项满足即执行，不跳过、不并行。\"\r\n]"
+  },
+  "g01": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "10d1279d987074af57b35d13b08ad868865da05ea11cc49cadc62d5a9c704074",
+      "n": 1440,
+      "unique": 1440,
+      "tokens": 376416,
+      "peak_mib": 3366,
+      "seconds": 27.703,
+      "outputs": {
+        "logits.npy": "404df3774fe7fa6a72b8b9416788222b8ab5e07022419a6bbaf41c09592ac55b"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "g02": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "c998489fbfb664f2704300607d97a2155805c231cbeb3253b04dd66824d94af4",
+      "n": 4320,
+      "unique": 4320,
+      "tokens": 1134144,
+      "peak_mib": 3372,
+      "seconds": 88.11,
+      "outputs": {
+        "logits.npy": "b282ae2de2498433226a3e4d22545bd132f5dc845fb640a00b9bfc25d50df9d1"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "g03": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "256249c3c9ae9332195d96783e9eefb149dc7cbbcbd9604ee0952de64bca9aa0",
+      "n": 4320,
+      "unique": 4320,
+      "tokens": 1143264,
+      "peak_mib": 3371,
+      "seconds": 88.063,
+      "outputs": {
+        "logits.npy": "afd9d39e7e9d8c3917344367f747c8b56bb138a9c54efa27deb2eeb6f21eeaf6"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "g04": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "6762994b1c72c371f963be1adf6589cbf688dfc5397217edd4b2e22e889d0feb",
+      "n": 4320,
+      "unique": 4320,
+      "tokens": 1149888,
+      "peak_mib": 3371,
+      "seconds": 89.016,
+      "outputs": {
+        "logits.npy": "c2542b4827945c220f3e9c99807bd86a6a9264d8c9042eb786b10404d026b23c"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "g05": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "65b562319b8a2fd82faee84d13c0ef563acc0012eb123f244108f87d312bd420",
+      "n": 4320,
+      "unique": 4320,
+      "tokens": 1149408,
+      "peak_mib": 3372,
+      "seconds": 89.422,
+      "outputs": {
+        "logits.npy": "886cbdc197bc4d5938f8a20be1d646af649b72442d9abc8204d13430f7940e7e"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "g06": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "f509fbe8adefaf2b8c7c3e59dbbd330c340329e217c20df7f7d1dd3a61406186",
+      "n": 4320,
+      "unique": 4320,
+      "tokens": 1156320,
+      "peak_mib": 3390,
+      "seconds": 89.828,
+      "outputs": {
+        "logits.npy": "91f645e195139895afacc5e208fd8c9c90f0150034c060116219c4023057581d"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "g07": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "4a48bceab75d78a0f942ab199d70f47629375a58552feef39246e54344311558",
+      "n": 4320,
+      "unique": 4320,
+      "tokens": 1147488,
+      "peak_mib": 3381,
+      "seconds": 88.578,
+      "outputs": {
+        "logits.npy": "e0c916054ca0fffe2165c2089b7a7982158ef442fbfb586038de99f2776cb110"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "g08": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "d0e4912530743568519d884b0814d3a499b92479066d91e8c3b64636f9d8714f",
+      "n": 4320,
+      "unique": 4320,
+      "tokens": 1148640,
+      "peak_mib": 3380,
+      "seconds": 89.094,
+      "outputs": {
+        "logits.npy": "8224aeb6f8f9ad5c261603331a2316d988021ef04622b7ed2d7be5c15cc7923a"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "g09": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "ad27ccd72f2a9a823fbc69b05928372452dd86ec5c793c908c5a7578e20e9a7b",
+      "n": 4320,
+      "unique": 4320,
+      "tokens": 1140480,
+      "peak_mib": 3375,
+      "seconds": 87.562,
+      "outputs": {
+        "logits.npy": "790aaa31f616226b3451f3835eadbb4b4f2136187458f849a4daa680231fb49e"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "g10": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "42856e2a19cf19e28c9ec2961e518bd425b67cea72f5c77a85cf3d8f35e9bd12",
+      "n": 4320,
+      "unique": 4320,
+      "tokens": 1151904,
+      "peak_mib": 3372,
+      "seconds": 88.656,
+      "outputs": {
+        "logits.npy": "8f059e6ada3f7c6a89543633938152877c30df1760d1070a00966b0dd7912206"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "judge_big": {
+    "meta": {
+      "model": "Qwen3-4B-Instruct-2507",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "811b719d79f5ef077036c0c7c0c5e2a7e900e0ccb7e699a8b3b6c3c715aad302",
+      "n": 2240,
+      "unique": 2240,
+      "tokens": 493600,
+      "peak_mib": 8119,
+      "seconds": 108.157,
+      "outputs": {
+        "logits.npy": "8bdd87319a5c702b7a9bf674741399903b996d9262a762fd1d2bbb065073d007"
+      }
+    },
+    "settings": {
+      "model": "big",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "judge_small": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "811b719d79f5ef077036c0c7c0c5e2a7e900e0ccb7e699a8b3b6c3c715aad302",
+      "n": 2240,
+      "unique": 2240,
+      "tokens": 493600,
+      "peak_mib": 3349,
+      "seconds": 36.891,
+      "outputs": {
+        "logits.npy": "29bac057a25d8cd47258369d31738bb9514886fc4b76477c648944449d9b41b4"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "m01": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "95ad89796840795c5edb807a880d5a572e5d4aaebd1606e36d8c536e37d98f9e",
+      "n": 384,
+      "unique": 384,
+      "tokens": 97529,
+      "peak_mib": 3357,
+      "seconds": 6.656,
+      "outputs": {
+        "logits.npy": "dd55a39b12e7be487c704f36e27d10fd73e5f0e08acad28b7b2bc1cae1275dd9"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "m02": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "f638d68057b3c4862bd9aa3aec4bce6b8c93c2b787942748253e0de77a3afb40",
+      "n": 896,
+      "unique": 896,
+      "tokens": 228318,
+      "peak_mib": 3358,
+      "seconds": 15.953,
+      "outputs": {
+        "logits.npy": "92ca140593a8f6b5341731ff24786f58d67b33bb85662142e514b4bf49813f76"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "m03": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "0e3873e0264b85612538b67970ba4cdcb0d46336a6b36a8473ae71e59b87b41f",
+      "n": 384,
+      "unique": 384,
+      "tokens": 100180,
+      "peak_mib": 3358,
+      "seconds": 7.046,
+      "outputs": {
+        "logits.npy": "1fea4ae17124775bdddfe40c233aa1eaf1be4d8351a60082909036a656b85978"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "m04": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "16bcdb74e8be3172bdab84cbd09e27ed2579e09adea818278f6b7af79aa47798",
+      "n": 256,
+      "unique": 256,
+      "tokens": 68112,
+      "peak_mib": 3349,
+      "seconds": 4.641,
+      "outputs": {
+        "logits.npy": "2418bac6e2c320d04d5beb626a8a97e8b2070a8ec007425155af715cc6984f24"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "m05": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "380d68cc784cef878dcabbec909fb6feeb3e9a0c17ff1ccd5a33cff83810f4c1",
+      "n": 384,
+      "unique": 384,
+      "tokens": 106273,
+      "peak_mib": 3349,
+      "seconds": 7.078,
+      "outputs": {
+        "logits.npy": "7b24e41e3a9de1754d7896f58e6484cfa4f3c6c2713afb098e1cb754ef91aa79"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "m06": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "ad3209cb1afdbd20369d14c2b291ff846b77975402b047bfd3ec3a9d6985c752",
+      "n": 640,
+      "unique": 640,
+      "tokens": 171595,
+      "peak_mib": 3360,
+      "seconds": 11.515,
+      "outputs": {
+        "logits.npy": "4fb52c4192dce947ae9aa83383091dc291589c0cbaffecdb63ecea46de7488a3"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "m07": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "649877b9b0faac1513e9e91ce14dc765e243c9bf2590bdeeda7d4f6648907230",
+      "n": 640,
+      "unique": 640,
+      "tokens": 164431,
+      "peak_mib": 3349,
+      "seconds": 11.079,
+      "outputs": {
+        "logits.npy": "0d1358bdda316659dc39682551c540d066c74db19d3c5bbab9e2eeac548bf0de"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "m08": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "a592a500126465a9e6b8519f3c2bc048bde8f28895c25f47b0009831bf08df7b",
+      "n": 384,
+      "unique": 384,
+      "tokens": 105306,
+      "peak_mib": 3349,
+      "seconds": 6.953,
+      "outputs": {
+        "logits.npy": "bae96a8aa29ca7c0b1b58c6c5351eee8bb4de510ccfd212754ec0ba872549504"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "m09": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "477e2a9c7916832556f1eecafbc211a8d47f66b36cd9302a6cf49c329137ba57",
+      "n": 128,
+      "unique": 128,
+      "tokens": 33604,
+      "peak_mib": 3349,
+      "seconds": 2.25,
+      "outputs": {
+        "logits.npy": "c9c93533c0d48994622c75eaa81828015e22827aeba098f27eeb5489c8bc6e5f"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "seed": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "01c7fa37ea947217dbe3a0851195d7c73498ca6efee5d9abc0d8bd6b227dff23",
+      "n": 1120,
+      "unique": 1120,
+      "tokens": 271588,
+      "peak_mib": 3353,
+      "seconds": 18.922,
+      "outputs": {
+        "logits.npy": "845c167d544f763f79b0bcd9f56fe6589c1911c9f25b4c5cb1a83a3ca4a615d4"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "test_big": {
+    "meta": {
+      "model": "Qwen3-4B-Instruct-2507",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "26fe5366b937ba90f6cd4a81f730b675c43ee33c76ee84d57de1a52ede03a5da",
+      "n": 7616,
+      "unique": 7616,
+      "tokens": 1981094,
+      "peak_mib": 8230,
+      "seconds": 449.266,
+      "outputs": {
+        "logits.npy": "9a805fa2d12c492d1cb0013f35b898092d89ab3f7b44e3554d7d486b2bb5c34a"
+      }
+    },
+    "settings": {
+      "model": "big",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  },
+  "test_small": {
+    "meta": {
+      "model": "Qwen2.5-1.5B-Instruct",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.27.1",
+      "python": "3.12.4",
+      "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "precision": "bf16",
+      "letters": "ABCDEFGH",
+      "token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128,
+      "prompt_sha256": "26fe5366b937ba90f6cd4a81f730b675c43ee33c76ee84d57de1a52ede03a5da",
+      "n": 7616,
+      "unique": 7616,
+      "tokens": 1981094,
+      "peak_mib": 3425,
+      "seconds": 149.968,
+      "outputs": {
+        "logits.npy": "3f8564a0c7ad0efd0f770fea73000e2555dcea9f3e587eff9469f1d8a798fbdf"
+      }
+    },
+    "settings": {
+      "model": "small",
+      "mode": "logits",
+      "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+      "max_new": 128
+    }
+  }
+}

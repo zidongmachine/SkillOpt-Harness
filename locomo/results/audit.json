@@ -1,0 +1,57 @@
+{
+ "short": {
+  "n": 120,
+  "judge_positive": 0.6833333333333333,
+  "codex_positive": 0.48333333333333334,
+  "agreement": 0.5666666666666667,
+  "kappa": 0.14379802414928647,
+  "both_accept": 44,
+  "judge_only": 38,
+  "codex_only": 14,
+  "both_reject": 24
+ },
+ "wide": {
+  "n": 120,
+  "judge_positive": 0.7083333333333334,
+  "codex_positive": 0.525,
+  "agreement": 0.55,
+  "kappa": 0.08085106382978739,
+  "both_accept": 47,
+  "judge_only": 38,
+  "codex_only": 16,
+  "both_reject": 19
+ },
+ "select": {
+  "n": 120,
+  "judge_positive": 0.7083333333333334,
+  "codex_positive": 0.5416666666666666,
+  "agreement": 0.6,
+  "kappa": 0.17122302158273386,
+  "both_accept": 51,
+  "judge_only": 34,
+  "codex_only": 14,
+  "both_reject": 21
+ },
+ "unique": {
+  "n": 218,
+  "judge_positive": 0.7155963302752294,
+  "codex_positive": 0.45871559633027525,
+  "agreement": 0.5596330275229358,
+  "kappa": 0.14954486345903759,
+  "both_accept": 80,
+  "judge_only": 76,
+  "codex_only": 20,
+  "both_reject": 42
+ },
+ "pooled": {
+  "n": 360,
+  "judge_positive": 0.7,
+  "codex_positive": 0.5166666666666667,
+  "agreement": 0.5722222222222222,
+  "kappa": 0.13288288288288275,
+  "both_accept": 142,
+  "judge_only": 110,
+  "codex_only": 44,
+  "both_reject": 64
+ }
+}

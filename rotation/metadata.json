@@ -1,0 +1,46 @@
+{
+ "shifts": [
+  0,
+  2,
+  4,
+  6
+ ],
+ "arms": [
+  "empty",
+  "initial",
+  "meta"
+ ],
+ "meta": {
+  "model": "Qwen3-4B-Instruct-2507",
+  "torch": "2.9.1+cu128",
+  "transformers": "5.27.1",
+  "python": "3.12.4",
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "precision": "bf16",
+  "letters": "ABCDEFGH",
+  "token_ids": [
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+  "mode": "logits",
+  "system": "你是数据分析助手。每次仅输出所选动作对应的一个英文字母。",
+  "max_new": 128,
+  "prompt_sha256": "2c153e51966869003516ef5f865199935c12680de61e3cf1fcfd7f6b5def16f4",
+  "n": 10080,
+  "unique": 10080,
+  "tokens": 2181384,
+  "peak_mib": 8165,
+  "seconds": 512.188,
+  "outputs": {
+   "logits.npy": "e79d8e4744874beaa02371cec3f550f1be726839c24bb73172a947ba61c6b654"
+  }
+ },
+ "locked": "b9905a8b52cb5c3ba1a395e8ee646d215ef8a0c0ad33ca86188e370d60c3eb78"
+}

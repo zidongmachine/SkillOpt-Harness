@@ -1,0 +1,30 @@
+{
+  "prompt_sha256": "811b719d79f5ef077036c0c7c0c5e2a7e900e0ccb7e699a8b3b6c3c715aad302",
+  "archive_sha256": "9694ca54ac5f3d466ded80a3111e75d0a77e82e3783e42c9217ca5a320374558",
+  "small": {
+    "canonical_left_positive": 280,
+    "canonical_right_positive": 280,
+    "shuffled_rows_identical": true,
+    "zero_scores_abstain": true,
+    "no_train_test_case_overlap": true,
+    "held_label_inversion_invariant": true,
+    "raw_counts_match_published": true,
+    "raw_pair_ties": 0,
+    "raw_item_ties": 0,
+    "swap_ties": 0,
+    "item_gap_ties": 0
+  },
+  "big": {
+    "canonical_left_positive": 280,
+    "canonical_right_positive": 280,
+    "shuffled_rows_identical": true,
+    "zero_scores_abstain": true,
+    "no_train_test_case_overlap": true,
+    "held_label_inversion_invariant": true,
+    "raw_counts_match_published": true,
+    "raw_pair_ties": 0,
+    "raw_item_ties": 0,
+    "swap_ties": 0,
+    "item_gap_ties": 0
+  }
+}
